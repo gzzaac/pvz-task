@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机底层计算过程 · 万花筒</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --text-main: #5b554b;
+    --text-sub: #8b9b8f;
+    --green-deep: #6aa596;
+    --glass-bg: rgba(251, 253, 249, 0.55);
+    --glass-border: rgba(215, 228, 219, 0.8);
+  }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(150deg, #dcebf2 0%, #eef4f0 40%, #f6f1e3 75%, #e8f2ea 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 14px 12px;
+  }
+
+  /* 与首页同款漂浮柔光泡泡 */
+  .bubble {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 12s ease-in-out infinite;
+  }
+  .bubble-1 { width: 420px; height: 420px; background: #f0c98f; top: -120px; left: -100px; }
+  .bubble-2 { width: 360px; height: 360px; background: #9fc6d8; bottom: -100px; right: -80px; animation-delay: -4s; }
+  .bubble-3 { width: 300px; height: 300px; background: #8cc1b4; top: 40%; left: 60%; animation-delay: -8s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -40px) scale(1.08); }
+  }
+
+  .page { position: relative; z-index: 1; width: 100%; max-width: 1800px; }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .title h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #6aa596, #7fb3c9, #d9a06e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .title .subtitle { color: var(--text-sub); font-size: 0.92rem; }
+
+  .back, .fullscreen {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green-deep);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 16px rgba(120, 130, 120, 0.14);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .back:hover, .fullscreen:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(120, 130, 120, 0.22);
+  }
+
+  .player {
+    width: 100%;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(120, 130, 120, 0.2);
+    padding: 8px;
+  }
+
+  video {
+    width: 100%;
+    height: min(calc(100vh - 92px), calc((100vw - 44px) * 9 / 16));
+    display: block;
+    border-radius: 12px;
+    background: #000;
+    outline: none;
+    object-fit: contain;
+  }
+  video:fullscreen, video:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .tip {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 8px 8px 10px; }
+    .title h1 { font-size: 1.15rem; }
+    .title .subtitle { font-size: 0.82rem; }
+    .back, .fullscreen { font-size: 12px; padding: 7px 12px; }
+    .player { padding: 6px; }
+    video { height: auto; aspect-ratio: 16 / 9; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bubble bubble-1"></div>
+  <div class="bubble bubble-2"></div>
+  <div class="bubble bubble-3"></div>
+
+  <div class="page">
+    <div class="top-row">
+      <div class="title">
+        <h1>🔌 计算机底层计算过程</h1>
+        <span class="subtitle">从二进制、逻辑门到加法器，动画讲透计算机如何计算</span>
+      </div>
+      <div>
+        <a class="back" href="./index.html">← 返回万花筒</a>
+        <button class="fullscreen" id="fsBtn" type="button">⛶ 全屏观看</button>
+      </div>
+    </div>
+
+    <div class="player">
+      <video id="video" src="./bottomcalc.mp4" controls preload="metadata"
+             playsinline webkit-playsinline></video>
+      <p class="tip">视频支持倍速、全屏与进度拖动 · 手机端建议横屏观看</p>
+    </div>
+  </div>
+
+<script>
+  var video = document.getElementById('video');
+  var fsBtn = document.getElementById('fsBtn');
+  fsBtn.addEventListener('click', function () {
+    if (video.requestFullscreen) video.requestFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iOS Safari
+    else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+    else if (video.msRequestFullscreen) video.msRequestFullscreen();
+  });
+  document.addEventListener('fullscreenchange', function () {
+    fsBtn.textContent = document.fullscreenElement ? '⛶ 退出全屏' : '⛶ 全屏观看';
+  });
+</script>
+
+</body>
+</html>

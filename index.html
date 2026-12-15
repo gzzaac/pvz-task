@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>阿涛的工具箱 · 首页</title>
+<title>万花筒</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -97,8 +97,8 @@
   /* ===== 卡片网格 ===== */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
   }
 
   .card {
@@ -163,6 +163,13 @@
   .art-pvz      { background: linear-gradient(135deg, #b9ddc7, #8cc1b4); }
   .art-schedule { background: linear-gradient(135deg, #b5d5e5, #8fbfd6); }
   .art-retire   { background: linear-gradient(135deg, #f0c98f, #e7a78c); }
+  .art-battle   { background: linear-gradient(135deg, #e7a78c, #d98873); }
+  .art-net3d    { background: linear-gradient(135deg, #9fc6d8, #7ba7c9); }
+  .art-data     { background: linear-gradient(135deg, #7fd0b8, #4da58a); }
+  .art-video    { background: linear-gradient(135deg, #cdb4e0, #a98cc1); }
+  .art-typing   { background: linear-gradient(135deg, #f0c98f, #d9a06e); }
+  .art-boot3d   { background: linear-gradient(135deg, #a8b8e0, #7f8fd0); }
+  .art-bottom   { background: linear-gradient(135deg, #9fb8a8, #6d8f7e); }
 
   .card-body {
     padding: 22px 24px 26px;
@@ -234,12 +241,76 @@
 
   <div class="container">
     <header>
-      <span class="site-badge">🧰 阿涛的工具箱</span>
-      <h1>欢迎来到我的小工具站</h1>
-      <p class="subtitle">实用小工具合集 · 点击卡片即可开始使用</p>
+      <h1>万花筒</h1>
     </header>
 
     <main class="grid">
+
+      <a class="card" href="../Typing%20Pass.html">
+        <div class="card-art art-typing">
+          <span class="emoji">⌨️</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">打字通</div>
+          <p class="card-desc">指法练习、中英文打字、速度测试与打字游戏，循序渐进掌握盲打技能。</p>
+          <span class="card-go">开始使用 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="card" href="./zwdzjs.html">
+        <div class="card-art art-battle">
+          <span class="emoji">🛡️</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">信息科技答题保卫战</div>
+          <p class="card-desc">卡牌对战式答题游戏，信息技术知识点寓教于乐，答对题目释放技能击退对手！</p>
+          <span class="card-go">开始使用 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="card" href="./sjdl.html">
+        <div class="card-art art-data">
+          <span class="emoji">🌲</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">数据大陆 · 数据之森</div>
+          <p class="card-desc">数据主题闯关探险小游戏原型，在数据之森中收集能量、闯关答题，边玩边学。</p>
+          <span class="card-go">开始使用 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="card" href="./boot3d.html">
+        <div class="card-art art-boot3d">
+          <span class="emoji">🖥️</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">走进电脑开机的幕后</div>
+          <p class="card-desc">从按下开机键到桌面亮起，3D 动画演示电源、固件、内存、内核与操作系统如何协同唤醒一台电脑。</p>
+          <span class="card-go">开始使用 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="card" href="./bottomcalc.html">
+        <div class="card-art art-bottom">
+          <span class="emoji">🔌</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">计算机底层计算过程</div>
+          <p class="card-desc">从二进制、逻辑门到加法器、晶体管，动画一步步揭开计算机底层的工作原理。</p>
+          <span class="card-go">开始使用 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="card" href="./wl3D.html">
+        <div class="card-art art-net3d">
+          <span class="emoji">🌐</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">计算机网络 3D 演示</div>
+          <p class="card-desc">计算机网络基础 3D 交互演示，拖动旋转、缩放查看网络拓扑与数据流转全过程。</p>
+          <span class="card-go">开始使用 <span class="arrow">→</span></span>
+        </div>
+      </a>
 
       <a class="card" href="./dictation.html">
         <div class="card-art art-dictation">
@@ -274,7 +345,7 @@
         </div>
       </a>
 
-      <a class="card" href="./retirement%20.html">
+      <a class="card" href="./retirement.html">
         <div class="card-art art-retire">
           <span class="emoji">🧮</span>
         </div>
